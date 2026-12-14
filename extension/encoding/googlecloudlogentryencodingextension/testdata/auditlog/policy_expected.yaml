@@ -40,6 +40,55 @@ resourceLogs:
               - key: client.address
                 value:
                   stringValue: 192.168.1.1
+              - key: gcp.audit.status.message
+                value:
+                  stringValue: PERMISSION_DENIED
+              - key: gcp.audit.metadata
+                value:
+                  kvlistValue:
+                    values:
+                      - key: '@type'
+                        value:
+                          stringValue: type.googleapis.com/google.cloud.audit.VpcServiceControlAuditMetadata
+                      - key: access_levels
+                        value:
+                          arrayValue:
+                            values:
+                              - stringValue: accessPolicies/30507210272/accessLevels/thingy
+                              - stringValue: accessPolicies/30507210272/accessLevels/test_us
+                      - key: ingress_violations
+                        value:
+                          arrayValue:
+                            values:
+                              - kvlistValue:
+                                  values:
+                                    - key: service_perimeter
+                                      value:
+                                        stringValue: accessPolicies/30507210272/servicePerimeters/some_service
+                                    - key: target_resource
+                                      value:
+                                        stringValue: projects/elastic-siem/locations/us-central1
+                      - key: resource_names
+                        value:
+                          arrayValue:
+                            values:
+                              - stringValue: projects/elastic-siem/locations/us-central1
+                      - key: security_policy_info
+                        value:
+                          kvlistValue:
+                            values:
+                              - key: organization_id
+                                value:
+                                  stringValue: "614830067722"
+                              - key: service_perimeter_name
+                                value:
+                                  stringValue: accessPolicies/30507210272/servicePerimeters/some_service
+                      - key: violation_reason
+                        value:
+                          stringValue: NO_MATCHING_ACCESS_LEVEL
+                      - key: vpc_service_controls_unique_id
+                        value:
+                          stringValue: ljv4RZNmza4g69MMoOXBtRrlNKRYTjjhgkadQiqlfhmDZhClaMVgjoWA
             body: {}
             observedTimeUnixNano: "1631502615410616031"
             severityNumber: 17

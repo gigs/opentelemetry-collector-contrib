@@ -1,0 +1,38 @@
+{
+    "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+            "principalEmail": "service-org-123456789012@gcp-sa-pam.iam.gserviceaccount.com"
+        },
+        "methodName": "SetIamPolicy",
+        "resourceName": "projects/example-project",
+        "serviceName": "cloudresourcemanager.googleapis.com",
+        "serviceData": {
+            "@type": "type.googleapis.com/google.iam.v1.logging.AuditData",
+            "policyDelta": {
+                "bindingDeltas": [
+                    {
+                        "action": "ADD",
+                        "condition": {
+                            "expression": "request.time < timestamp(\"2026-12-10T11:10:36Z\")",
+                            "title": "Created by: PAM"
+                        },
+                        "member": "user:user@example.com",
+                        "role": "roles/cloudsql.client"
+                    }
+                ]
+            }
+        }
+    },
+    "insertId": "iam-example-1",
+    "resource": {
+        "type": "project",
+        "labels": {
+            "project_id": "example-project"
+        }
+    },
+    "timestamp": "2026-12-10T09:10:36.612135Z",
+    "severity": "NOTICE",
+    "logName": "projects/example-project/logs/cloudaudit.googleapis.com%2Factivity",
+    "receiveTimestamp": "2026-12-10T09:10:37.123456Z"
+}

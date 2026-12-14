@@ -101,6 +101,7 @@ func TestHandleStatus(t *testing.T) {
 			dontEmitV0: true,
 			expectedAttr: map[string]any{
 				"rpc.response.status_code": "6",
+				"gcp.audit.status.message": "RESOURCE_ALREADY_EXISTS",
 			},
 		},
 		"not nil, emit v0": {
@@ -116,6 +117,7 @@ func TestHandleStatus(t *testing.T) {
 				"rpc.jsonrpc.error_code":    int64(6),
 				"rpc.response.status_code":  "6",
 				"rpc.jsonrpc.error_message": "RESOURCE_ALREADY_EXISTS",
+				"gcp.audit.status.message":  "RESOURCE_ALREADY_EXISTS",
 			},
 		},
 	}

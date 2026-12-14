@@ -188,7 +188,7 @@ See the struct of the Cloud Audit Log payload in [AuditLog](https://cloud.google
 | `resourceOriginalState`                                                    | _Currently not supported_                                           |
 | `numResponseItems`                                                         | `gcp.audit.response.items`                                          |
 | `status.code`                                                              | `rpc.jsonrpc.error_code`                                            |
-| `status.message`                                                           | `rpc.jsonrpc.error_message`                                         |
+| `status.message`                                                           | `gcp.audit.status.message` and `rpc.jsonrpc.error_message`          |
 | `status.details`                                                           | _Currently not supported_                                           |
 | `authenticationInfo.principalEmail`                                        | `user.email`                                                        |
 | `authenticationInfo.authoritySelector`                                     | `gcp.audit.authentication.authority_selector`                       |
@@ -233,8 +233,8 @@ See the struct of the Cloud Audit Log payload in [AuditLog](https://cloud.google
 | `requestMetadata.destinationAttributes.regionCode`                         | `gcp.audit.destination.region_code`                                 |
 | `request`                                                                  | `gcp.audit.request.payload`                                         |
 | `response`                                                                 | `gcp.audit.response.payload`                                        |
-| `metadata`                                                                 | _Currently not supported_                                           |
-| `serviceData`                                                              | [GCP Deprecated field]<br>_Currently not supported_                 |
+| `metadata`                                                                 | `gcp.audit.metadata`                                                |
+| `serviceData`                                                              | [GCP Deprecated field]<br>`gcp.audit.service_data`                  |
 
 ### VPC flow logs
 

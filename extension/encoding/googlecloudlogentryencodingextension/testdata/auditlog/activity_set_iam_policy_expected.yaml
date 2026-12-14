@@ -1,0 +1,79 @@
+resourceLogs:
+  - resource:
+      attributes:
+        - key: gcp.project
+          value:
+            stringValue: example-project
+        - key: cloud.resource_id
+          value:
+            stringValue: cloudaudit.googleapis.com%2Factivity
+        - key: gcp.resource_type
+          value:
+            stringValue: project
+        - key: gcp.label.project_id
+          value:
+            stringValue: example-project
+    scopeLogs:
+      - logRecords:
+          - attributes:
+              - key: log.record.uid
+                value:
+                  stringValue: iam-example-1
+              - key: gcp.audit.service.name
+                value:
+                  stringValue: cloudresourcemanager.googleapis.com
+              - key: gcp.audit.method.name
+                value:
+                  stringValue: SetIamPolicy
+              - key: gcp.audit.resource.name
+                value:
+                  stringValue: projects/example-project
+              - key: user.email
+                value:
+                  stringValue: service-org-123456789012@gcp-sa-pam.iam.gserviceaccount.com
+              - key: gcp.audit.service_data
+                value:
+                  kvlistValue:
+                    values:
+                      - key: '@type'
+                        value:
+                          stringValue: type.googleapis.com/google.iam.v1.logging.AuditData
+                      - key: policy_delta
+                        value:
+                          kvlistValue:
+                            values:
+                              - key: binding_deltas
+                                value:
+                                  arrayValue:
+                                    values:
+                                      - kvlistValue:
+                                          values:
+                                            - key: action
+                                              value:
+                                                stringValue: ADD
+                                            - key: condition
+                                              value:
+                                                kvlistValue:
+                                                  values:
+                                                    - key: expression
+                                                      value:
+                                                        stringValue: request.time < timestamp("2026-12-10T11:10:36Z")
+                                                    - key: title
+                                                      value:
+                                                        stringValue: 'Created by: PAM'
+                                            - key: member
+                                              value:
+                                                stringValue: user:user@example.com
+                                            - key: role
+                                              value:
+                                                stringValue: roles/cloudsql.client
+            body: {}
+            observedTimeUnixNano: "1796893837123456000"
+            severityNumber: 10
+            severityText: NOTICE
+            timeUnixNano: "1796893836612135000"
+        scope:
+          attributes:
+            - key: encoding.format
+              value:
+                stringValue: gcp.auditlog
