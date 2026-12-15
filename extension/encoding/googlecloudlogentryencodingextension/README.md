@@ -377,6 +377,8 @@ Application Load Balancer logs (both [Global External](https://docs.cloud.google
 | `errorService` | `gcp.load_balancing.error_service` |
 | `cacheId` | `gcp.load_balancing.cache.id` |
 | `cacheDecision` | `gcp.load_balancing.cache.decision` |
+| `cachePolicySource` | `gcp.load_balancing.cache.policy_source` |
+| `serviceExtensionInfo` | `gcp.load_balancing.service_extension_info`: a list of maps with the keys `extension`, `chain`, `resource`, `backend_target_name`, `backend_target_type`, `grpc_status`, `failed_open` and `per_processing_request_info` (a list of maps with the keys `event_type`, `latency` in seconds and `processing_effect`) |
 | `backendNetworkName` | `gcp.load_balancing.backend_network_name` |
 | `authzPolicyInfo.result` | `gcp.load_balancing.authz_policy_info.result` |
 | `authzPolicyInfo.policies` | `gcp.load_balancing.authz_policy_info.policies` |

@@ -1,0 +1,86 @@
+{
+  "httpRequest": {
+    "latency": "0.324960s",
+    "protocol": "HTTP/1.1",
+    "remoteIp": "203.0.113.10",
+    "requestMethod": "POST",
+    "requestSize": "359",
+    "requestUrl": "https://api.example.com/plans/search?limit=25",
+    "responseSize": "3296",
+    "status": 200,
+    "userAgent": "ReactorNetty/1.4.0"
+  },
+  "insertId": "hi6r03fsadwn1",
+  "jsonPayload": {
+    "@type": "type.googleapis.com/google.cloud.loadbalancing.type.LoadBalancerLogEntry",
+    "backendTargetProjectNumber": "projects/123456789012",
+    "enforcedSecurityPolicy": {
+      "configuredAction": "ALLOW",
+      "name": "example-policy",
+      "outcome": "ACCEPT",
+      "priority": 2147483647
+    },
+    "remoteIp": "203.0.113.10",
+    "securityPolicyRequestData": {
+      "remoteIpInfo": {
+        "asn": 14618,
+        "regionCode": "US"
+      },
+      "tlsJa3Fingerprint": "9e4312b81305a00e03fb22efc2b07a01",
+      "tlsJa4Fingerprint": "t13d081400_b8c177e1861e_53a89c02159a"
+    },
+    "serviceExtensionInfo": [
+      {
+        "backendTargetName": "header-filter",
+        "backendTargetType": "WASM_PLUGIN",
+        "chain": "header-filter",
+        "extension": "header-filter",
+        "grpcStatus": "DEADLINE_EXCEEDED",
+        "perProcessingRequestInfo": [
+          {
+            "eventType": "REQUEST_HEADERS",
+            "processingEffect": "NONE_FAILED_OPEN"
+          }
+        ],
+        "resource": "projects/123456789012/locations/global/lbEdgeExtensions/header-filter",
+        "failedOpen": true
+      },
+      {
+        "backendTargetName": "callout",
+        "backendTargetType": "BACKEND_SERVICE",
+        "grpcStatus": "OK",
+        "perProcessingRequestInfo": [
+          {
+            "eventType": "REQUEST_HEADERS",
+            "latency": "0.023541s",
+            "processingEffect": "CONTENT_MODIFIED"
+          }
+        ],
+        "resource": "projects/123456789012/locations/global/authzExtensions/example-ext"
+      }
+    ],
+    "statusDetails": "response_sent_by_backend",
+    "tls": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "protocol": "TLSv1.3"
+    },
+    "cachePolicySource": "CACHE_POLICY_SOURCE_BACKEND"
+  },
+  "logName": "projects/example-project/logs/requests",
+  "receiveTimestamp": "2026-12-14T15:07:43.306861695Z",
+  "resource": {
+    "labels": {
+      "backend_service_name": "example-backend",
+      "forwarding_rule_name": "example-forwarding-rule",
+      "project_id": "example-project",
+      "target_proxy_name": "example-proxy",
+      "url_map_name": "example-url-map",
+      "zone": "global"
+    },
+    "type": "http_load_balancer"
+  },
+  "severity": "INFO",
+  "spanId": "0d63eeb07b099bd1",
+  "timestamp": "2026-12-14T15:07:42.148929Z",
+  "trace": "projects/example-project/traces/cac7b9185c2fcaf90d22bee25270c4a5"
+}

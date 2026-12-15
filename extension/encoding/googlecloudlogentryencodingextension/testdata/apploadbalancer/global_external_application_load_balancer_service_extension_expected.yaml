@@ -1,0 +1,202 @@
+resourceLogs:
+  - resource:
+      attributes:
+        - key: gcp.project
+          value:
+            stringValue: example-project
+        - key: cloud.resource_id
+          value:
+            stringValue: requests
+        - key: gcp.resource_type
+          value:
+            stringValue: http_load_balancer
+        - key: gcp.label.project_id
+          value:
+            stringValue: example-project
+        - key: gcp.label.target_proxy_name
+          value:
+            stringValue: example-proxy
+        - key: gcp.label.url_map_name
+          value:
+            stringValue: example-url-map
+        - key: gcp.label.zone
+          value:
+            stringValue: global
+        - key: gcp.label.backend_service_name
+          value:
+            stringValue: example-backend
+        - key: gcp.label.forwarding_rule_name
+          value:
+            stringValue: example-forwarding-rule
+    scopeLogs:
+      - logRecords:
+          - attributes:
+              - key: log.record.uid
+                value:
+                  stringValue: hi6r03fsadwn1
+              - key: network.peer.address
+                value:
+                  stringValue: 203.0.113.10
+              - key: gcp.load_balancing.status.details
+                value:
+                  stringValue: response_sent_by_backend
+              - key: gcp.load_balancing.backend_target_project_number
+                value:
+                  stringValue: projects/123456789012
+              - key: gcp.load_balancing.cache.policy_source
+                value:
+                  stringValue: CACHE_POLICY_SOURCE_BACKEND
+              - key: gcp.load_balancing.service_extension_info
+                value:
+                  arrayValue:
+                    values:
+                      - kvlistValue:
+                          values:
+                            - key: extension
+                              value:
+                                stringValue: header-filter
+                            - key: chain
+                              value:
+                                stringValue: header-filter
+                            - key: resource
+                              value:
+                                stringValue: projects/123456789012/locations/global/lbEdgeExtensions/header-filter
+                            - key: backend_target_name
+                              value:
+                                stringValue: header-filter
+                            - key: backend_target_type
+                              value:
+                                stringValue: WASM_PLUGIN
+                            - key: grpc_status
+                              value:
+                                stringValue: DEADLINE_EXCEEDED
+                            - key: failed_open
+                              value:
+                                boolValue: true
+                            - key: per_processing_request_info
+                              value:
+                                arrayValue:
+                                  values:
+                                    - kvlistValue:
+                                        values:
+                                          - key: event_type
+                                            value:
+                                              stringValue: REQUEST_HEADERS
+                                          - key: processing_effect
+                                            value:
+                                              stringValue: NONE_FAILED_OPEN
+                      - kvlistValue:
+                          values:
+                            - key: resource
+                              value:
+                                stringValue: projects/123456789012/locations/global/authzExtensions/example-ext
+                            - key: backend_target_name
+                              value:
+                                stringValue: callout
+                            - key: backend_target_type
+                              value:
+                                stringValue: BACKEND_SERVICE
+                            - key: grpc_status
+                              value:
+                                stringValue: OK
+                            - key: per_processing_request_info
+                              value:
+                                arrayValue:
+                                  values:
+                                    - kvlistValue:
+                                        values:
+                                          - key: event_type
+                                            value:
+                                              stringValue: REQUEST_HEADERS
+                                          - key: processing_effect
+                                            value:
+                                              stringValue: CONTENT_MODIFIED
+                                          - key: latency
+                                            value:
+                                              doubleValue: 0.023541
+              - key: gcp.load_balancing.tls_info
+                value:
+                  kvlistValue:
+                    values:
+                      - key: tls.protocol.name
+                        value:
+                          stringValue: TLSv1.3
+                      - key: tls.cipher
+                        value:
+                          stringValue: TLS_AES_128_GCM_SHA256
+              - key: gcp.armor.security_policy.enforced
+                value:
+                  kvlistValue:
+                    values:
+                      - key: name
+                        value:
+                          stringValue: example-policy
+                      - key: priority
+                        value:
+                          intValue: "2147483647"
+                      - key: configured_action
+                        value:
+                          stringValue: ALLOW
+                      - key: outcome
+                        value:
+                          stringValue: ACCEPT
+              - key: tls.client.ja4
+                value:
+                  stringValue: t13d081400_b8c177e1861e_53a89c02159a
+              - key: tls.client.ja3
+                value:
+                  stringValue: 9e4312b81305a00e03fb22efc2b07a01
+              - key: geo.region.iso_code
+                value:
+                  stringValue: US
+              - key: gcp.armor.request_data.remote_ip.asn
+                value:
+                  intValue: "14618"
+              - key: http.response.size
+                value:
+                  intValue: "3296"
+              - key: http.request.size
+                value:
+                  intValue: "359"
+              - key: http.request.server.duration
+                value:
+                  doubleValue: 0.32496
+              - key: url.full
+                value:
+                  stringValue: https://api.example.com/plans/search?limit=25
+              - key: url.path
+                value:
+                  stringValue: /plans/search
+              - key: url.query
+                value:
+                  stringValue: limit=25
+              - key: url.domain
+                value:
+                  stringValue: api.example.com
+              - key: network.protocol.name
+                value:
+                  stringValue: http
+              - key: network.protocol.version
+                value:
+                  stringValue: "1.1"
+              - key: http.response.status_code
+                value:
+                  intValue: "200"
+              - key: http.request.method
+                value:
+                  stringValue: POST
+              - key: user_agent.original
+                value:
+                  stringValue: ReactorNetty/1.4.0
+            body: {}
+            observedTimeUnixNano: "1797260863306861695"
+            severityNumber: 9
+            severityText: INFO
+            spanId: 0d63eeb07b099bd1
+            timeUnixNano: "1797260862148929000"
+            traceId: cac7b9185c2fcaf90d22bee25270c4a5
+        scope:
+          attributes:
+            - key: encoding.format
+              value:
+                stringValue: gcp.load-balancer
