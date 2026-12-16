@@ -472,6 +472,7 @@ Application Load Balancer logs (both [Global External](https://docs.cloud.google
 | `healthyIps` | `gcp.dns.healthy.ips` |
 | `unhealthyIps` | `gcp.dns.unhealthy.ips` |
 | `dns64Translated` | `gcp.dns.dns64.translated` |
+| `dnsArmorResult.threatChecked` | `gcp.dns.armor.threat_checked` |
 | `vmInstanceIdString` | `host.id` |
 | `vmInstanceName` | `host.name` |
 | `vmProjectId` | `gcp.project.id` |

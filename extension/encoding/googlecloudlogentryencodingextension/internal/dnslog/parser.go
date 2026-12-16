@@ -60,36 +60,42 @@ const (
 	// gcpDNSDNS64Translated indicates whether DNS64 translation was applied
 	gcpDNSDNS64Translated = "gcp.dns.dns64.translated"
 
+	// gcpDNSArmorThreatChecked indicates whether Cloud DNS Armor checked the query for threats
+	gcpDNSArmorThreatChecked = "gcp.dns.armor.threat_checked"
+
 	// VM instance related attributes
 	// gcpProjectID holds the Google Cloud project ID of the network from which the query was sent
 	gcpProjectID = "gcp.project.id"
 )
 
 type dnslog struct {
-	AliasQueryResponseCode string   `json:"alias_query_response_code"`
-	AuthAnswer             *bool    `json:"authAnswer"`
-	DestinationIP          string   `json:"destinationIP"`
-	DNS64Translated        *bool    `json:"dns64Translated"`
-	EgressError            string   `json:"egressError"`
-	HealthyIps             string   `json:"healthyIps"`
-	Location               string   `json:"location"`
-	Protocol               string   `json:"protocol"`
-	ProjectID              string   `json:"project_id"`
-	QueryName              string   `json:"queryName"`
-	QueryType              string   `json:"queryType"`
-	Rdata                  string   `json:"rdata"`
-	ResponseCode           string   `json:"responseCode"`
-	ServerLatency          *float64 `json:"serverLatency"`
-	SourceIP               string   `json:"sourceIP"`
-	SourceNetwork          string   `json:"sourceNetwork"`
-	SourceType             string   `json:"source_type"`
-	TargetName             string   `json:"target_name"`
-	TargetType             string   `json:"target_type"`
-	UnhealthyIps           string   `json:"unhealthyIps"`
-	VMInstanceIDString     string   `json:"vmInstanceIdString"`
-	VMInstanceName         string   `json:"vmInstanceName"`
-	VMProjectID            string   `json:"vmProjectId"`
-	VMZoneName             string   `json:"vmZoneName"`
+	AliasQueryResponseCode string `json:"alias_query_response_code"`
+	AuthAnswer             *bool  `json:"authAnswer"`
+	DestinationIP          string `json:"destinationIP"`
+	DNSArmorResult         *struct {
+		ThreatChecked *bool `json:"threatChecked"`
+	} `json:"dnsArmorResult"`
+	DNS64Translated    *bool    `json:"dns64Translated"`
+	EgressError        string   `json:"egressError"`
+	HealthyIps         string   `json:"healthyIps"`
+	Location           string   `json:"location"`
+	Protocol           string   `json:"protocol"`
+	ProjectID          string   `json:"project_id"`
+	QueryName          string   `json:"queryName"`
+	QueryType          string   `json:"queryType"`
+	Rdata              string   `json:"rdata"`
+	ResponseCode       string   `json:"responseCode"`
+	ServerLatency      *float64 `json:"serverLatency"`
+	SourceIP           string   `json:"sourceIP"`
+	SourceNetwork      string   `json:"sourceNetwork"`
+	SourceType         string   `json:"source_type"`
+	TargetName         string   `json:"target_name"`
+	TargetType         string   `json:"target_type"`
+	UnhealthyIps       string   `json:"unhealthyIps"`
+	VMInstanceIDString string   `json:"vmInstanceIdString"`
+	VMInstanceName     string   `json:"vmInstanceName"`
+	VMProjectID        string   `json:"vmProjectId"`
+	VMZoneName         string   `json:"vmZoneName"`
 }
 
 func handleQueryAttributes(log *dnslog, attr pcommon.Map) {
@@ -127,6 +133,9 @@ func handlePerformanceAndErrorAttributes(log *dnslog, attr pcommon.Map) {
 
 func handleDNSFeatureAttributes(log *dnslog, attr pcommon.Map) {
 	shared.PutBool(gcpDNSDNS64Translated, log.DNS64Translated, attr)
+	if log.DNSArmorResult != nil {
+		shared.PutBool(gcpDNSArmorThreatChecked, log.DNSArmorResult.ThreatChecked, attr)
+	}
 }
 
 // vmInstanceId is intentionally not decoded: it is a JSON double that can't represent

@@ -6,6 +6,7 @@ package dnslog
 import (
 	"testing"
 
+	gojson "github.com/goccy/go-json"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.opentelemetry.io/collector/pdata/pcommon"
@@ -619,4 +620,16 @@ func TestParsePayloadIntoAttributes(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestHandleDNSArmorResult(t *testing.T) {
+	threatChecked := true
+	var log dnslog
+	require.NoError(t, gojson.Unmarshal([]byte(`{"dnsArmorResult":{"threatChecked":true}}`), &log))
+	require.NotNil(t, log.DNSArmorResult)
+	require.Equal(t, &threatChecked, log.DNSArmorResult.ThreatChecked)
+
+	attr := pcommon.NewMap()
+	handleDNSFeatureAttributes(&log, attr)
+	require.Equal(t, map[string]any{gcpDNSArmorThreatChecked: true}, attr.AsRaw())
 }
