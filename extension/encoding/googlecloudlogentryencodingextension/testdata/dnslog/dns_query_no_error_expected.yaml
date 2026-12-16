@@ -42,13 +42,18 @@ resourceLogs:
                   boolValue: false
               - key: dns.answer.data
                 value:
-                  stringValue: "logging.googleapis.com.\t186\tIN\tcname\tlogging-alv.googleapis.com.\nlogging-alv.googleapis.com.\t300\tIN\ta\t216.239.38.174\nlogging-alv.googleapis.com.\t300\tIN\ta\t216.239.36.174\nlogging-alv.googleapis.com.\t300\tIN\ta\t216.239.32.174\nlogging-alv.googleapis.com.\t300\tIN\ta\t21..."
-              - key: client.address
-                value:
-                  stringValue: 10.132.0.43
+                  stringValue: |-
+                    logging.googleapis.com.	186	IN	cname	logging-alv.googleapis.com.
+                    logging-alv.googleapis.com.	300	IN	a	216.239.38.174
+                    logging-alv.googleapis.com.	300	IN	a	216.239.36.174
+                    logging-alv.googleapis.com.	300	IN	a	216.239.32.174
+                    logging-alv.googleapis.com.	300	IN	a	21...
               - key: gcp.dns.client.vpc.name
                 value:
                   stringValue: default
+              - key: client.address
+                value:
+                  stringValue: 10.132.0.43
               - key: network.transport
                 value:
                   stringValue: udp
@@ -56,6 +61,9 @@ resourceLogs:
                 value:
                   doubleValue: 4
               - key: gcp.dns.dns64.translated
+                value:
+                  boolValue: false
+              - key: gcp.dns.armor.threat_checked
                 value:
                   boolValue: false
               - key: host.id
@@ -72,9 +80,9 @@ resourceLogs:
                   stringValue: europe-west1-c
             body: {}
             observedTimeUnixNano: "1764251156356561793"
-            timeUnixNano: "1764251155469213028"
             severityNumber: 9
             severityText: INFO
+            timeUnixNano: "1764251155469213028"
         scope:
           attributes:
             - key: encoding.format
