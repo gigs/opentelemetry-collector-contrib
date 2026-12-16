@@ -380,6 +380,11 @@ func TestPayloads(t *testing.T) {
 			expectedFilename: "testdata/apploadbalancer/global_external_application_load_balancer_expected.yaml",
 		},
 		{
+			name:             "application load balancer log - service extension",
+			logFilename:      "testdata/apploadbalancer/global_external_application_load_balancer_service_extension.json",
+			expectedFilename: "testdata/apploadbalancer/global_external_application_load_balancer_service_extension_expected.yaml",
+		},
+		{
 			name:             "proxy nlb log - basic connection",
 			logFilename:      "testdata/proxynlb/proxynlb-basic.json",
 			expectedFilename: "testdata/proxynlb/proxynlb-basic_expected.yaml",

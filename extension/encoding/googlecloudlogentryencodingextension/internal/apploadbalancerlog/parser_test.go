@@ -741,3 +741,88 @@ func TestParsePayloadIntoAttributes(t *testing.T) {
 		})
 	}
 }
+
+func TestHandleServiceExtensionInfo(t *testing.T) {
+	failedOpen := true
+	tests := []struct {
+		name       string
+		info       []serviceExtensionInfo
+		expected   map[string]any
+		expectsErr string
+	}{
+		{
+			name:     "no extensions",
+			expected: map[string]any{},
+		},
+		{
+			name: "extension that failed open and extension with latency",
+			info: []serviceExtensionInfo{
+				{
+					Extension:         "header-filter",
+					Chain:             "header-filter",
+					Resource:          "projects/1/locations/global/lbEdgeExtensions/header-filter",
+					BackendTargetName: "header-filter",
+					BackendTargetType: "WASM_PLUGIN",
+					GrpcStatus:        "DEADLINE_EXCEEDED",
+					FailedOpen:        &failedOpen,
+					PerProcessingRequestInfo: []perProcessingRequestInfo{
+						{EventType: "REQUEST_HEADERS", ProcessingEffect: "NONE_FAILED_OPEN"},
+					},
+				},
+				{
+					BackendTargetName: "callout",
+					GrpcStatus:        "OK",
+					PerProcessingRequestInfo: []perProcessingRequestInfo{
+						{EventType: "REQUEST_HEADERS", Latency: "0.5s", ProcessingEffect: "CONTENT_MODIFIED"},
+					},
+				},
+			},
+			expected: map[string]any{
+				gcpLoadBalancingServiceExtensionInfo: []any{
+					map[string]any{
+						"extension":           "header-filter",
+						"chain":               "header-filter",
+						"resource":            "projects/1/locations/global/lbEdgeExtensions/header-filter",
+						"backend_target_name": "header-filter",
+						"backend_target_type": "WASM_PLUGIN",
+						"grpc_status":         "DEADLINE_EXCEEDED",
+						"failed_open":         true,
+						"per_processing_request_info": []any{
+							map[string]any{"event_type": "REQUEST_HEADERS", "processing_effect": "NONE_FAILED_OPEN"},
+						},
+					},
+					map[string]any{
+						"backend_target_name": "callout",
+						"grpc_status":         "OK",
+						"per_processing_request_info": []any{
+							map[string]any{"event_type": "REQUEST_HEADERS", "latency": 0.5, "processing_effect": "CONTENT_MODIFIED"},
+						},
+					},
+				},
+			},
+		},
+		{
+			name: "invalid latency",
+			info: []serviceExtensionInfo{
+				{
+					Extension:                "ext",
+					PerProcessingRequestInfo: []perProcessingRequestInfo{{Latency: "abc"}},
+				},
+			},
+			expectsErr: "invalid latency of service extension",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			attr := pcommon.NewMap()
+			err := handleServiceExtensionInfo(tt.info, attr)
+			if tt.expectsErr != "" {
+				require.ErrorContains(t, err, tt.expectsErr)
+				return
+			}
+			require.NoError(t, err)
+			require.Equal(t, tt.expected, attr.AsRaw())
+		})
+	}
+}

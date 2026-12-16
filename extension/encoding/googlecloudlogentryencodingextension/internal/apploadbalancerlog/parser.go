@@ -39,6 +39,34 @@ const (
 	gcpLoadBalancingCacheDecision = "gcp.load_balancing.cache.decision"
 	// gcpLoadBalancingBackendNetworkName specifies the VPC network of the backend.
 	gcpLoadBalancingBackendNetworkName = "gcp.load_balancing.backend_network_name"
+	// gcpLoadBalancingCachePolicySource holds the source of the cache policy applied to the request.
+	gcpLoadBalancingCachePolicySource = "gcp.load_balancing.cache.policy_source"
+
+	// Service extension information
+	// gcpLoadBalancingServiceExtensionInfo holds a list with the result of each service extension that processed the request.
+	gcpLoadBalancingServiceExtensionInfo = "gcp.load_balancing.service_extension_info"
+	// gcpLoadBalancingServiceExtensionName holds the name of the extension.
+	gcpLoadBalancingServiceExtensionName = "extension"
+	// gcpLoadBalancingServiceExtensionChain holds the name of the extension chain.
+	gcpLoadBalancingServiceExtensionChain = "chain"
+	// gcpLoadBalancingServiceExtensionResource holds the full resource name of the extension.
+	gcpLoadBalancingServiceExtensionResource = "resource"
+	// gcpLoadBalancingServiceExtensionBackendTargetName holds the name of the backend target of the extension.
+	gcpLoadBalancingServiceExtensionBackendTargetName = "backend_target_name"
+	// gcpLoadBalancingServiceExtensionBackendTargetType holds the type of the backend target of the extension.
+	gcpLoadBalancingServiceExtensionBackendTargetType = "backend_target_type"
+	// gcpLoadBalancingServiceExtensionGrpcStatus holds the gRPC status of the call to the extension.
+	gcpLoadBalancingServiceExtensionGrpcStatus = "grpc_status"
+	// gcpLoadBalancingServiceExtensionFailedOpen is true if the extension failed and the request continued.
+	gcpLoadBalancingServiceExtensionFailedOpen = "failed_open"
+	// gcpLoadBalancingServiceExtensionProcessing holds a list with the details of each processing event.
+	gcpLoadBalancingServiceExtensionProcessing = "per_processing_request_info"
+	// gcpLoadBalancingServiceExtensionEventType holds the type of the processing event.
+	gcpLoadBalancingServiceExtensionEventType = "event_type"
+	// gcpLoadBalancingServiceExtensionLatency holds the latency of the processing event in seconds.
+	gcpLoadBalancingServiceExtensionLatency = "latency"
+	// gcpLoadBalancingServiceExtensionProcessingEffect holds the effect of the processing event on the request.
+	gcpLoadBalancingServiceExtensionProcessingEffect = "processing_effect"
 
 	// Security/Authentication information
 	// gcpLoadBalancingAuthzPolicyInfo stores information of the overall authorization policy result.
@@ -89,6 +117,9 @@ type loadbalancerlog struct {
 	BackendNetworkName         string   `json:"backendNetworkName"`
 	CacheID                    string   `json:"cacheId"`
 	CacheDecision              []string `json:"cacheDecision"`
+	CachePolicySource          string   `json:"cachePolicySource"`
+
+	ServiceExtensionInfo []serviceExtensionInfo `json:"serviceExtensionInfo"`
 
 	// Security/Authentication information
 	AuthzPolicyInfo *authzPolicyInfo `json:"authzPolicyInfo"`
@@ -99,6 +130,23 @@ type loadbalancerlog struct {
 
 	// Embed Cloud Armor log fields
 	armorlog
+}
+
+type serviceExtensionInfo struct {
+	Extension                string                     `json:"extension"`
+	Chain                    string                     `json:"chain"`
+	Resource                 string                     `json:"resource"`
+	BackendTargetName        string                     `json:"backendTargetName"`
+	BackendTargetType        string                     `json:"backendTargetType"`
+	GrpcStatus               string                     `json:"grpcStatus"`
+	FailedOpen               *bool                      `json:"failedOpen"`
+	PerProcessingRequestInfo []perProcessingRequestInfo `json:"perProcessingRequestInfo"`
+}
+
+type perProcessingRequestInfo struct {
+	EventType        string `json:"eventType"`
+	Latency          string `json:"latency"`
+	ProcessingEffect string `json:"processingEffect"`
 }
 
 type authzPolicyInfo struct {
@@ -155,11 +203,44 @@ func handleRequestMetadata(log *loadbalancerlog, attr pcommon.Map) error {
 	shared.PutStr(gcpLoadBalancingErrorService, log.ErrorService, attr)
 	shared.PutStr(gcpLoadBalancingBackendNetworkName, log.BackendNetworkName, attr)
 	shared.PutStr(gcpLoadBalancingCacheID, log.CacheID, attr)
+	shared.PutStr(gcpLoadBalancingCachePolicySource, log.CachePolicySource, attr)
 
 	if len(log.CacheDecision) > 0 {
 		cacheDecisions := attr.PutEmptySlice(gcpLoadBalancingCacheDecision)
 		for _, decision := range log.CacheDecision {
 			cacheDecisions.AppendEmpty().SetStr(decision)
+		}
+	}
+	return nil
+}
+
+func handleServiceExtensionInfo(extensions []serviceExtensionInfo, attr pcommon.Map) error {
+	if len(extensions) == 0 {
+		return nil
+	}
+	extensionsSlice := attr.PutEmptySlice(gcpLoadBalancingServiceExtensionInfo)
+	for i := range extensions {
+		ext := &extensions[i]
+		extMap := extensionsSlice.AppendEmpty().SetEmptyMap()
+		shared.PutStr(gcpLoadBalancingServiceExtensionName, ext.Extension, extMap)
+		shared.PutStr(gcpLoadBalancingServiceExtensionChain, ext.Chain, extMap)
+		shared.PutStr(gcpLoadBalancingServiceExtensionResource, ext.Resource, extMap)
+		shared.PutStr(gcpLoadBalancingServiceExtensionBackendTargetName, ext.BackendTargetName, extMap)
+		shared.PutStr(gcpLoadBalancingServiceExtensionBackendTargetType, ext.BackendTargetType, extMap)
+		shared.PutStr(gcpLoadBalancingServiceExtensionGrpcStatus, ext.GrpcStatus, extMap)
+		shared.PutBool(gcpLoadBalancingServiceExtensionFailedOpen, ext.FailedOpen, extMap)
+
+		if len(ext.PerProcessingRequestInfo) == 0 {
+			continue
+		}
+		processingSlice := extMap.PutEmptySlice(gcpLoadBalancingServiceExtensionProcessing)
+		for _, info := range ext.PerProcessingRequestInfo {
+			infoMap := processingSlice.AppendEmpty().SetEmptyMap()
+			shared.PutStr(gcpLoadBalancingServiceExtensionEventType, info.EventType, infoMap)
+			shared.PutStr(gcpLoadBalancingServiceExtensionProcessingEffect, info.ProcessingEffect, infoMap)
+			if err := shared.PutDurationAsSeconds(gcpLoadBalancingServiceExtensionLatency, info.Latency, infoMap); err != nil {
+				return fmt.Errorf("invalid latency of service extension %q: %w", ext.Extension, err)
+			}
 		}
 	}
 	return nil
@@ -226,6 +307,10 @@ func ParsePayloadIntoAttributes(payload []byte, attr pcommon.Map) error {
 
 	if err := handleRequestMetadata(&log, attr); err != nil {
 		return fmt.Errorf("error handling request metadata: %w", err)
+	}
+
+	if err := handleServiceExtensionInfo(log.ServiceExtensionInfo, attr); err != nil {
+		return fmt.Errorf("error handling service extension info: %w", err)
 	}
 
 	handleAuthzPolicyInfo(log.AuthzPolicyInfo, attr)
