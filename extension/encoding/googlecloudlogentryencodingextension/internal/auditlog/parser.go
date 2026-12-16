@@ -34,6 +34,10 @@ const (
 	gcpAuditRequestPayload = "gcp.audit.request.payload"
 	// gcpAuditResponsePayload holds the service-specific response of the operation
 	gcpAuditResponsePayload = "gcp.audit.response.payload"
+	// gcpAuditMetadata holds the service-specific metadata of the operation
+	gcpAuditMetadata = "gcp.audit.metadata"
+	// gcpAuditServiceData holds the service-specific data of the operation
+	gcpAuditServiceData = "gcp.audit.service_data"
 
 	// gcpAuditResourceLocationCurrent holds the locations of a resource after the execution of the operation
 	gcpAuditResourceLocationCurrent = "gcp.audit.resource.location.current"
@@ -42,6 +46,9 @@ const (
 
 	// gcpAuditNUmResponseItems holds the number of items returned from a List or Query API method, if applicable
 	gcpAuditNumResponseItems = "gcp.audit.response.items"
+
+	// gcpAuditStatusMessage holds the error message of the operation status
+	gcpAuditStatusMessage = "gcp.audit.status.message"
 
 	// gcpAuditAuthenticationAuthoritySelector holds the authority selector specified by the requestor, if any
 	gcpAuditAuthenticationAuthoritySelector = "gcp.audit.authentication.authority_selector"
@@ -126,6 +133,9 @@ type auditLog struct {
 	// are not modeled and are written as map attributes.
 	Request  map[string]any `json:"request"`
 	Response map[string]any `json:"response"`
+
+	Metadata    map[string]any `json:"metadata"`
+	ServiceData map[string]any `json:"serviceData"`
 }
 
 type resourceLocation struct {
@@ -259,6 +269,7 @@ func handleStatus(s *status, attr pcommon.Map) {
 	if !metadata.ExtensionEncodingGooglecloudlogentryencodingDontEmitV0RPCConventionsFeatureGate.IsEnabled() {
 		shared.PutStr("rpc.jsonrpc.error_message", s.Message, attr)
 	}
+	shared.PutStr(gcpAuditStatusMessage, s.Message, attr)
 }
 
 func handleAuthenticationInfo(info *authenticationInfo, attr pcommon.Map) {
@@ -382,6 +393,31 @@ func handleRequestMetadata(metadata *requestMetadata, attr pcommon.Map) error {
 	return nil
 }
 
+// snakeCaseMapKeys returns a copy of the map with all keys, including those of
+// nested maps and maps inside slices, converted to snake case.
+func snakeCaseMapKeys(m map[string]any) map[string]any {
+	out := make(map[string]any, len(m))
+	for k, v := range m {
+		out[shared.ToSnakeCase(k, "@")] = snakeCaseNestedKeys(v)
+	}
+	return out
+}
+
+func snakeCaseNestedKeys(v any) any {
+	switch t := v.(type) {
+	case map[string]any:
+		return snakeCaseMapKeys(t)
+	case []any:
+		out := make([]any, len(t))
+		for i, e := range t {
+			out[i] = snakeCaseNestedKeys(e)
+		}
+		return out
+	default:
+		return v
+	}
+}
+
 func ParsePayloadIntoAttributes(payload []byte, attr pcommon.Map) error {
 	var log auditLog
 	if err := gojson.Unmarshal(payload, &log); err != nil {
@@ -420,6 +456,16 @@ func ParsePayloadIntoAttributes(payload []byte, attr pcommon.Map) error {
 	if log.Response != nil {
 		if err := attr.PutEmptyMap(gcpAuditResponsePayload).FromRaw(log.Response); err != nil {
 			return fmt.Errorf("failed to add response: %w", err)
+		}
+	}
+	if log.Metadata != nil {
+		if err := attr.PutEmptyMap(gcpAuditMetadata).FromRaw(snakeCaseMapKeys(log.Metadata)); err != nil {
+			return fmt.Errorf("failed to add metadata: %w", err)
+		}
+	}
+	if log.ServiceData != nil {
+		if err := attr.PutEmptyMap(gcpAuditServiceData).FromRaw(snakeCaseMapKeys(log.ServiceData)); err != nil {
+			return fmt.Errorf("failed to add service data: %w", err)
 		}
 	}
 

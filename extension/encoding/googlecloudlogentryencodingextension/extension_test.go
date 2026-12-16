@@ -295,6 +295,11 @@ func TestPayloads(t *testing.T) {
 			expectedFilename: "testdata/auditlog/cloudsql_data_access_expected.yaml",
 		},
 		{
+			name:             "audit log - activity with service data",
+			logFilename:      "testdata/auditlog/activity_set_iam_policy.json",
+			expectedFilename: "testdata/auditlog/activity_set_iam_policy_expected.yaml",
+		},
+		{
 			name:             "audit log - policy",
 			logFilename:      "testdata/auditlog/policy.json",
 			expectedFilename: "testdata/auditlog/policy_expected.yaml",

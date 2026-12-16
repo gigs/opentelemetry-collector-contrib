@@ -34,6 +34,9 @@ resourceLogs:
               - key: gcp.audit.resource.name
                 value:
                   stringValue: projects/elastic-observability/zones/us-central1-a/instances/instance-group-1-p327
+              - key: gcp.audit.status.message
+                value:
+                  stringValue: 'Instance Group Manager ''instance-group-1'' initiated recreateInstance on instance ''projects/8560181848/zones/us-central1-a/instances/instance-group-1-p327''. Reason: Instance eligible for repair: instance should be RUNNING, but it doesn''t exist.'
               - key: user.email
                 value:
                   stringValue: system@google.com
@@ -44,6 +47,16 @@ resourceLogs:
                       - key: '@type'
                         value:
                           stringValue: type.googleapis.com/compute.instances.repair.recreateInstance
+              - key: gcp.audit.metadata
+                value:
+                  kvlistValue:
+                    values:
+                      - key: instance_group_manager_name
+                        value:
+                          stringValue: instance-group-1
+                      - key: instance_group_manager_id
+                        value:
+                          stringValue: "5863316087090059487"
               - key: gcp.label.compute.googleapis.com/root_trigger_id
                 value:
                   stringValue: ZONE:2000/PROJECT:8560181848/FLOW:1158713090673680788
